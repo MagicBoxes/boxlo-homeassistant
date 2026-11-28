@@ -40,6 +40,6 @@ class IdentifyButton(BoxLoEntity, ButtonEntity):
 
     async def async_press(self) -> None:
         try:
-            await self.coordinator.api.identify(self.node_id)
+            await self.coordinator.identify(self.node_id)
         except BoxLoError as err:
             raise HomeAssistantError(str(err)) from err

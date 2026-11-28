@@ -96,18 +96,14 @@ class BoxLight(BoxLoEntity, LightEntity):
         if ATTR_EFFECT in kwargs:
             flash = 1 if kwargs[ATTR_EFFECT] == EFFECT_FLASH else 0
         try:
-            res = await self.coordinator.api.locate_box(self.box_id, hex_colour, flash)
+            await self.coordinator.light_box(self.box_id, hex_colour, flash)
         except BoxLoError as err:
             raise HomeAssistantError(str(err)) from err
-        located = res.get("located") or {}
-        self.coordinator.set_lit({"node": res.get("node"), "box": self.box_id, "from": located.get("from"), "to": located.get("to"),
-                                  "hex": located.get("hex"), "flash": located.get("flash", 0)})
 
     async def async_turn_off(self, **kwargs: Any) -> None:
         if not self.is_on:
             return
         try:
-            await self.coordinator.api.clear()
+            await self.coordinator.clear_all()
         except BoxLoError as err:
             raise HomeAssistantError(str(err)) from err
-        self.coordinator.set_lit(None)

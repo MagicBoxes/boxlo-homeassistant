@@ -76,19 +76,16 @@ async def find_item(coord: BoxLoCoordinator, query: str) -> dict[str, Any]:
         items = await coord.api.search(query)
     except BoxLoAuthError as err:
         raise ConfigEntryAuthFailed(str(err)) from err
-    except BoxLoError as err:
-        raise HomeAssistantError(str(err)) from err
+    except BoxLoError:
+        items = coord.search_cached(query)  # BoxLo can't be reached: search the saved copy
     if not items:
         return {"found": False, "query": query, "speech": f"I couldn't find {query} in your boxes."}
     it = items[0]
     box = it["box"]
     try:
-        res = await coord.api.locate_box(box["id"])
+        await coord.light_box(box["id"])
     except BoxLoError as err:
         raise HomeAssistantError(str(err)) from err
-    located = res.get("located") or {}
-    coord.set_lit({"node": res.get("node"), "box": box["id"], "from": located.get("from"), "to": located.get("to"),
-                   "hex": located.get("hex"), "flash": located.get("flash", 0)})
     area = box.get("area") or ""
     device = box.get("nodename") or ""
     place = f"box {box['no']}" + (f" in the {area}" if area else (f" on {device}" if device else ""))
@@ -124,12 +121,10 @@ def _register_services(hass: HomeAssistant) -> None:
         return await find_item(_coordinator(hass), call.data["item"])
 
     async def _clear(call: ServiceCall) -> None:
-        coord = _coordinator(hass)
         try:
-            await coord.api.clear()
+            await _coordinator(hass).clear_all()
         except BoxLoError as err:
             raise HomeAssistantError(str(err)) from err
-        coord.set_lit(None)
 
     async def _add(call: ServiceCall) -> ServiceResponse:
         return await add_item(_coordinator(hass), call.data["item"], call.data["box"], call.data.get("quantity", 1))
