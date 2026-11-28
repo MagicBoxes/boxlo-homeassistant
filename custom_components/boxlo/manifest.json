@@ -1,0 +1,13 @@
+{
+  "domain": "boxlo",
+  "name": "BoxLo",
+  "codeowners": ["@MagicBoxes"],
+  "config_flow": true,
+  "dependencies": ["conversation"],
+  "documentation": "https://boxlo.co.uk/home-assistant/",
+  "integration_type": "hub",
+  "iot_class": "cloud_push",
+  "issue_tracker": "https://github.com/MagicBoxes/boxlo-homeassistant/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

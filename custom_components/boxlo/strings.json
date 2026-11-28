@@ -1,0 +1,43 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect BoxLo",
+        "description": "In My Boxes on boxlo.co.uk, go to Account, Connect Home Assistant, and make a key. Paste it here.",
+        "data": { "key": "Home Assistant key" }
+      },
+      "reauth_confirm": {
+        "title": "Reconnect BoxLo",
+        "description": "BoxLo no longer accepts the key this connection used (it may have been removed in My Boxes). Make a new key in My Boxes and paste it here.",
+        "data": { "key": "Home Assistant key" }
+      }
+    },
+    "error": {
+      "not_a_key": "That doesn't look like a BoxLo Home Assistant key. It starts with bxha_.",
+      "invalid_key": "BoxLo doesn't recognise that key. Make a new one in My Boxes.",
+      "cannot_connect": "Couldn't reach BoxLo. Check your internet connection and try again."
+    },
+    "abort": {
+      "already_configured": "This BoxLo account is already connected.",
+      "reauth_successful": "Reconnected.",
+      "wrong_account": "That key belongs to a different BoxLo account."
+    }
+  },
+  "services": {
+    "find": {
+      "name": "Find an item",
+      "description": "Lights the box an item is in and returns where it is.",
+      "fields": { "item": { "name": "Item", "description": "What you're looking for, e.g. cordless drill." } }
+    },
+    "clear": { "name": "Clear", "description": "Turns every lit box off." },
+    "add_item": {
+      "name": "Add an item",
+      "description": "Adds an item to a box.",
+      "fields": {
+        "item": { "name": "Item", "description": "The item's name." },
+        "box": { "name": "Box number", "description": "The box number as shown in My Boxes." },
+        "quantity": { "name": "Quantity", "description": "How many (default 1)." }
+      }
+    }
+  }
+}

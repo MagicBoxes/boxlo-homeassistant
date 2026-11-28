@@ -1,0 +1,30 @@
+find:
+  fields:
+    item:
+      required: true
+      example: cordless drill
+      selector:
+        text:
+clear:
+add_item:
+  fields:
+    item:
+      required: true
+      example: spare fuses
+      selector:
+        text:
+    box:
+      required: true
+      example: 4
+      selector:
+        number:
+          min: 1
+          max: 9999
+          mode: box
+    quantity:
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 999
+          mode: box

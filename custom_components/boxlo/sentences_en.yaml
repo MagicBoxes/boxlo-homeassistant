@@ -1,0 +1,27 @@
+# BoxLo voice sentences for Assist (installed by the BoxLo integration as
+# custom_sentences/en/boxlo.yaml). They all need "my" or "I put", so questions
+# about people ("where is Harry") still go to Home Assistant's own answers.
+# boxlo-sentences-version: 1
+language: "en"
+intents:
+  BoxLoFind:
+    data:
+      - sentences:
+          - "where (is|are) my {boxlo_item}"
+          - "where's my {boxlo_item}"
+          - "find my {boxlo_item}"
+          - "where did I put [my|the] {boxlo_item}"
+          - "which box (is|are) my {boxlo_item} in"
+          - "light up my {boxlo_item}"
+  BoxLoAddItem:
+    data:
+      - sentences:
+          - "add {boxlo_item} to box {boxlo_box}"
+          - "put {boxlo_item} in box {boxlo_box}"
+lists:
+  boxlo_item:
+    wildcard: true
+  boxlo_box:
+    range:
+      from: 1
+      to: 9999
