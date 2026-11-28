@@ -10,6 +10,7 @@ This is the official [BoxLo](https://boxlo.co.uk) integration for Home Assistant
 - **Actions for automations.** `boxlo.find` (lights the box for an item and returns where it is), `boxlo.clear` and `boxlo.add_item`.
 - **One device per BoxLo shelf node**, in its BoxLo area, with an Identify button and an Online sensor.
 - **Instant.** Changes arrive over a live connection, so a box lit from My Boxes, Alexa or Home Assistant shows straight away everywhere.
+- **Works with the internet down.** If BoxLo can't be reached, Home Assistant talks to your devices straight over your own network: light and clear boxes, Identify, and find items from the last saved copy. Needs BoxLo firmware 8.1.0 or later (devices update themselves). Every local message is signed with that device's own key, so nothing else on your network can fake one.
 
 Free on every BoxLo plan.
 
